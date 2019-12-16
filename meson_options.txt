@@ -34,3 +34,7 @@ option('installed-tests',
        description: 'Whether to install the installed tests',
        type: 'boolean',
        value: true)
+option('tod',
+       description: 'Whether to build the TOD library',
+       type: 'boolean',
+       value: true)

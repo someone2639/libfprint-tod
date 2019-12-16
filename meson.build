@@ -347,6 +347,7 @@ endif
 
 # Some dependency resolving happens inside here
 subdir('libfprint')
+libfprint_conf.set10('HAVE_LIBFPRINT_TOD', get_option('tod'))
 
 configure_file(output: 'config.h', configuration: libfprint_conf)
 
