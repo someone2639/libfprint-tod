@@ -67,6 +67,10 @@ struct _FpIdEntry
     };
   };
   guint64 driver_data;
+
+  /*< private >*/
+  /* padding for future expansion */
+  gpointer _padding_dummy[16];
 };
 
 /**
@@ -173,6 +177,10 @@ struct _FpDeviceClass
   void (*cancel)   (FpDevice *device);
   void (*suspend)  (FpDevice *device);
   void (*resume)   (FpDevice *device);
+
+  /*< private >*/
+  /* padding for future expansion */
+  gpointer _padding_dummy[32];
 };
 
 void fpi_device_class_auto_initialize_features (FpDeviceClass *device_class);
