@@ -136,7 +136,8 @@ generic_read_ignore_data (FpiSsm *ssm, FpDevice *dev,
 {
   FpiUsbTransfer *transfer = fpi_usb_transfer_new (dev);
 
-  fpi_usb_transfer_fill_bulk (transfer, EP_IN, bytes);
+  data = g_malloc (bytes);
+  fpi_usb_transfer_fill_bulk_full (transfer, EP_IN, data, bytes, g_free);
   transfer->ssm = ssm;
   transfer->short_is_error = TRUE;
   fpi_usb_transfer_submit (transfer, BULK_TIMEOUT, NULL,
