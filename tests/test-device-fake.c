@@ -18,7 +18,11 @@
  * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA
  */
 
+#ifdef TEST_TOD_DRIVER
+#define FP_COMPONENT "fake_test_dev_tod"
+#else
 #define FP_COMPONENT "fake_test_dev"
+#endif
 
 #include "fpi-log.h"
 #include "test-device-fake.h"
