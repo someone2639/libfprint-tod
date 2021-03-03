@@ -27,3 +27,13 @@ if installed_tests
     install_subdir('prints',
         install_dir: installed_tests_testdir)
 endif
+
+if get_option('tod')
+    executable('tod-inspector',
+        sources: 'tod-inspector.c',
+        dependencies: [
+            libfprint_dep,
+            tod_dep,
+        ],
+    )
+endif
