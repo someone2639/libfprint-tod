@@ -153,6 +153,10 @@ tod_check_device_version (FpDevice   *device_class,
 
 typedef FpDevice FpAutoCloseDevice;
 
+/* gcc 12.0.1 is complaining about dangling pointers in the auto_close* functions */
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wdangling-pointer"
+
 static FpAutoCloseDevice *
 auto_close_fake_device_new (void)
 {
