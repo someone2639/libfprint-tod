@@ -108,6 +108,10 @@ test_valgrind:
   stage: test
   extends:
     - .standard_job
+  allow_failure: true
+  except:
+    variables:
+      - $CI_PIPELINE_SOURCE == "schedule"
   script:
     - meson setup _build -Ddrivers=all
     - meson compile -C _build
