@@ -33,3 +33,12 @@
    ...
    fun:libusb_init_context
 }
+
+{
+   <ignore-bash-leaks>
+   Memcheck:Leak
+   match-leak-kinds: definite
+   fun:malloc
+   ...
+   obj:/usr/bin/bash
+}
