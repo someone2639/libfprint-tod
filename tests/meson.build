@@ -553,14 +553,6 @@ if get_option('tod')
                 meson.current_source_dir() / tod_driver_info.get('tod-dir'))
             tod_test_envs.set('FP_TOD_TEST_DRIVER_NAME', tod_driver)
 
-            test(test_name + '-' + tod_driver,
-                find_program('test-runner.sh'),
-                suite: ['unit-tests', 'tod', tod_driver],
-                args: [test_exe],
-                env: tod_test_envs,
-                depends: fake_driver,
-            )
-
             test(tod_test_name + '-' + tod_driver,
                 test_exe,
                 suite: ['unit-tests', 'tod', tod_driver],

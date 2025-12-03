@@ -370,7 +370,7 @@ fp_context_init (FpContext *self)
   shared_drivers = tod_shared_drivers_get ();
   g_array_prepend_vals (priv->drivers, shared_drivers->data, shared_drivers->len);
 
-  if (get_drivers_whitelist_env ())
+  if (get_drivers_allowlist_env ())
      {
       for (i = 0; i < priv->drivers->len;)
         {

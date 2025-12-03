@@ -187,11 +187,11 @@ fp_image_detect_minutiae_nbis_finish (FpImage *self,
                                       GTask   *task,
                                       GError **error)
 {
-  GTask *task = G_TASK (res);
-  FpImage *image;
-  DetectMinutiaeData *data = g_task_get_task_data (task);
+  g_autoptr(DetectMinutiaeNbisData) data = NULL;
 
-  if (!g_task_had_error (task))
+  data = g_task_propagate_pointer (task, error);
+
+  if (data != NULL)
     {
       self->flags = data->flags;
 
